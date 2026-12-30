@@ -5,14 +5,22 @@ Biblioteca de familias de Revit que descarga el configurador FORM. Ubicación te
 ## Organización
 
 ```text
-catalogo.json                         Lista de familias y versión vigente
+catalogo.json                         Lista de familias y versión vigente (automático)
 CWK-Casework/                         Categoría
-  CWK_Kitchen_Module_RVT24/           Familia
-    0.1.0/                            Versión
-      CWK_Kitchen_Module_RVT24.rfa
+  CWK_Kitchen_Module_RVT24.rfa        Familia: un solo archivo
 ```
 
+## Actualizar una familia
+
+1. Entra en la carpeta de su categoría, por ejemplo `CWK-Casework`.
+2. **Add file → Upload files** y arrastra el `.rfa` **con el mismo nombre**.
+3. Escribe qué ha cambiado y pulsa **Commit changes**.
+
+También vale hacer commit y push con Git o TortoiseGit; en ese caso, haz antes un pull.
+
+GitHub asigna la versión siguiente (0.1.0 → 0.2.0) y actualiza `catalogo.json` en un minuto aproximadamente. El resultado se ve en la pestaña **Actions**. Desde ese momento FORM ofrece la versión nueva a todos los usuarios.
+
 - **Categorías:** los mismos nombres que en la BIM Library, por ejemplo `CWK-Casework` o `DOR-Doors`.
-- **Archivo:** conserva siempre el mismo nombre, porque Revit identifica la familia por él.
-- **Versiones:** cada cambio va en una carpeta nueva. No se sustituye un archivo ya publicado.
-- **`catalogo.json`:** lo genera el script `Add-FamilyToLibrary.ps1` de FORM. No hace falta editarlo a mano.
+- **Nombre del archivo:** no lo cambies, porque Revit identifica la familia por él. Sin espacios ni paréntesis.
+- **Versiones anteriores:** están en el historial del archivo (**History**).
+- **`catalogo.json`:** no se edita a mano.

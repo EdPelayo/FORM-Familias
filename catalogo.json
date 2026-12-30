@@ -1,11 +1,11 @@
 {
-    "families":  [
-                     {
-                         "name":  "CWK_Kitchen_Module_RVT24",
-                         "category":  "CWK-Casework",
-                         "version":  "0.1.0",
-                         "file":  "CWK-Casework/CWK_Kitchen_Module_RVT24/0.1.0/CWK_Kitchen_Module_RVT24.rfa",
-                         "sha256":  "ea82c5e20454b7e9aed3b9553b6d1c85a5838cd63fb1d7a84e6edd257e86f02f"
-                     }
-                 ]
+  "families": [
+    {
+      "name": "CWK_Kitchen_Module_RVT24",
+      "category": "CWK-Casework",
+      "version": "0.1.0",
+      "file": "https://raw.githubusercontent.com/EdPelayo/FORM-Familias/1523fbef52ccd638d5e922f212f7686915052011/CWK-Casework/CWK_Kitchen_Module_RVT24/0.1.0/CWK_Kitchen_Module_RVT24.rfa",
+      "sha256": "ea82c5e20454b7e9aed3b9553b6d1c85a5838cd63fb1d7a84e6edd257e86f02f"
+    }
+  ]
 }

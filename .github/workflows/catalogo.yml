@@ -1,0 +1,35 @@
+# Al subir una familia (.rfa) a main, le asigna la versión siguiente y actualiza catalogo.json.
+name: Actualizar catálogo
+
+on:
+  push:
+    branches: [main]
+    paths: ["**.rfa"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalogo
+
+jobs:
+  catalogo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: node .github/actualizar-catalogo.js
+      - name: Guardar el catálogo
+        run: |
+          git add catalogo.json
+          if git diff --cached --quiet; then
+            echo "Ninguna familia ha cambiado."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualizar catalogo.json"
+          git pull --rebase origin main
+          git push origin HEAD:main
